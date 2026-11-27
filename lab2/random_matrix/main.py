@@ -4,8 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
-from experiment import Experiment, cdf_distance, sample_spacings
-from plots import save_histograms
+from lab2.random_matrix.experiment import Experiment, cdf_distance, sample_spacings
+from lab2.random_matrix.plots import save_histograms
 
 
 SIZES = (2, 4, 16)
@@ -13,6 +13,8 @@ SAMPLE_COUNT = 10_000
 SEED = 42
 BIN_WIDTH = 0.1
 ZERO_TOLERANCE = 1e-12
+LAB_DIR = Path(__file__).resolve().parent.parent
+RESULTS_DIR = LAB_DIR / "results"
 
 
 def print_results(experiments: list[Experiment]) -> None:
@@ -44,7 +46,7 @@ def print_results(experiments: list[Experiment]) -> None:
 def main() -> None:
     """Проводит эксперименты с заданными параметрами и сохраняет гистограммы"""
 
-    figure_path = Path.cwd() / "results" / "spacing_histograms.png"
+    figure_path = RESULTS_DIR / "spacing_histograms.png"
     rng = np.random.default_rng(SEED)
     experiments = [
         sample_spacings(rng, size, SAMPLE_COUNT, binary)

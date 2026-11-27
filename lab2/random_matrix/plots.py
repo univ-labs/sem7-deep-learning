@@ -3,7 +3,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from experiment import Experiment, wigner_density
+from lab2.random_matrix.experiment import Experiment, wigner_density
 
 
 def save_histograms(
