@@ -1,5 +1,3 @@
-"""Гистограммы нормированных зазоров и плотность Вигнера."""
-
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -11,7 +9,8 @@ from experiment import Experiment, wigner_density
 def save_histograms(
     experiments: list[Experiment], destination: Path, bin_width: float
 ) -> None:
-    """Сохраняет в PNG гистограммы всех ансамблей с кривой Вигнера."""
+    """Сохраняет в PNG гистограммы всех ансамблей с кривой Вигнера"""
+
     sizes = sorted({result.size for result in experiments})
     x_max = max(4, int(np.ceil(max(result.spacings.max() for result in experiments))))
     edges = np.linspace(0, x_max, round(x_max / bin_width) + 1)

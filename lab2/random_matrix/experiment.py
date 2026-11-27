@@ -1,5 +1,3 @@
-"""Генерация ансамблей и сравнение зазоров с распределением Вигнера."""
-
 from dataclasses import dataclass
 
 import numpy as np
@@ -8,7 +6,7 @@ from numpy.typing import NDArray
 
 @dataclass
 class Experiment:
-    """Хранит параметры ансамбля, средний исходный зазор и нормированные зазоры."""
+    """Хранит параметры ансамбля, средний исходный зазор и нормированные зазоры"""
 
     size: int
     binary: bool
@@ -17,14 +15,14 @@ class Experiment:
 
     @property
     def ensemble(self) -> str:
-        """Возвращает обозначение распределения элементов исходной матрицы."""
-        return "±1" if self.binary else "N(0, 1)"
+        return "+-1" if self.binary else "N(0, 1)"
 
 
 def sample_spacings(
     rng: np.random.Generator, size: int, count: int, binary: bool
 ) -> Experiment:
-    """Генерирует симметричные матрицы и нормирует зазоры между центральными уровнями."""
+    """Генерирует симметричные матрицы и нормирует зазоры между центральными уровнями"""
+
     shape = (count, size, size)
     entries = (
         rng.choice((-1.0, 1.0), size=shape) if binary else rng.standard_normal(shape)
@@ -40,12 +38,14 @@ def sample_spacings(
 
 
 def wigner_density(spacings: NDArray[np.float64]) -> NDArray[np.float64]:
-    """Вычисляет плотность Вигнера для неотрицательных нормированных зазоров."""
+    """Вычисляет плотность Вигнера для неотрицательных нормированных зазоров"""
+
     return (np.pi * spacings / 2) * np.exp(-np.pi * spacings**2 / 4)
 
 
 def cdf_distance(spacings: NDArray[np.float64]) -> float:
-    """Наибольшее расхождение эмпирической и теоретической функций распределения."""
+    """Наибольшее расхождение эмпирической и теоретической функций распределения"""
+
     ordered = np.sort(spacings)
     theoretical = -np.expm1(-np.pi * ordered**2 / 4)
     empirical_right = np.arange(1, ordered.size + 1) / ordered.size
