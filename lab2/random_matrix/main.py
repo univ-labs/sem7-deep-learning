@@ -1,5 +1,3 @@
-"""Лабораторная работа 2. Свойства случайных матриц."""
-
 from pathlib import Path
 
 import numpy as np
@@ -18,7 +16,6 @@ RESULTS_DIR = LAB_DIR / "results"
 
 
 def print_results(experiments: list[Experiment]) -> None:
-    """Печатает сводку по ансамблям и сравнение с точным законом для матриц 2×2"""
 
     print("Ансамбль  n   Средний зазор   Среднее s   P(s < 0.1)   P(s <= 1e-12)    D")
     for result in experiments:
@@ -44,7 +41,6 @@ def print_results(experiments: list[Experiment]) -> None:
 
 
 def main() -> None:
-    """Проводит эксперименты с заданными параметрами и сохраняет гистограммы"""
 
     figure_path = RESULTS_DIR / "spacing_histograms.png"
     rng = np.random.default_rng(SEED)

@@ -6,7 +6,6 @@ from numpy.typing import NDArray
 
 @dataclass
 class Experiment:
-    """Хранит параметры ансамбля, средний исходный зазор и нормированные зазоры"""
 
     size: int
     binary: bool
@@ -21,7 +20,6 @@ class Experiment:
 def sample_spacings(
     rng: np.random.Generator, size: int, count: int, binary: bool
 ) -> Experiment:
-    """Генерирует симметричные матрицы и нормирует зазоры между центральными уровнями"""
 
     shape = (count, size, size)
     entries = (
@@ -38,13 +36,11 @@ def sample_spacings(
 
 
 def wigner_density(spacings: NDArray[np.float64]) -> NDArray[np.float64]:
-    """Вычисляет плотность Вигнера для неотрицательных нормированных зазоров"""
 
     return (np.pi * spacings / 2) * np.exp(-np.pi * spacings**2 / 4)
 
 
 def cdf_distance(spacings: NDArray[np.float64]) -> float:
-    """Наибольшее расхождение эмпирической и теоретической функций распределения"""
 
     ordered = np.sort(spacings)
     theoretical = -np.expm1(-np.pi * ordered**2 / 4)

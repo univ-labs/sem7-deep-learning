@@ -1,12 +1,9 @@
-"""Проверки градиентов и обучения перцептрона."""
-
 import numpy as np
 
 from lab4.perceptron.main import loss_and_gradients, train
 
 
 def test_gradients_match_finite_differences():
-    """Сравнивает все производные с центральными конечными разностями."""
     rng = np.random.default_rng(123)
     x = rng.normal(size=(7, 3))
     y = rng.normal(size=7)
@@ -25,7 +22,6 @@ def test_gradients_match_finite_differences():
 
 
 def test_training_reduces_error():
-    """Проверяет обучение на простой зависимости."""
     x = np.linspace(-1, 1, 30)[:, None]
     y = 2 * x[:, 0] + 1
     _, _, _, loss = train(x, y, size=4)

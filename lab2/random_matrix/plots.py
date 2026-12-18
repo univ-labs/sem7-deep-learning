@@ -9,7 +9,6 @@ from lab2.random_matrix.experiment import Experiment, wigner_density
 def save_histograms(
     experiments: list[Experiment], destination: Path, bin_width: float
 ) -> None:
-    """Сохраняет в PNG гистограммы всех ансамблей с кривой Вигнера"""
 
     sizes = sorted({result.size for result in experiments})
     x_max = max(4, int(np.ceil(max(result.spacings.max() for result in experiments))))

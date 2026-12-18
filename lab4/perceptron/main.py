@@ -1,5 +1,3 @@
-"""Лабораторная работа 4: двухслойный перцептрон для данных lipo.csv."""
-
 import csv
 from pathlib import Path
 
@@ -16,7 +14,6 @@ SEED = 42
 
 
 def load_data(path=None):
-    """Читает названия признаков, дескрипторы и значения logP."""
     if path is None:
         path = DATA_FILE
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -27,13 +24,11 @@ def load_data(path=None):
 
 
 def predict(x, parameters):
-    """Вычисляет b₂ + ReLU(XW₁ + b₁)W₂."""
     w1, b1, w2, b2 = parameters
     return np.maximum(x @ w1 + b1, 0) @ w2 + b2
 
 
 def loss_and_gradients(x, y, parameters):
-    """Возвращает MSE и её градиенты по всем параметрам сети."""
     w1, b1, w2, b2 = parameters
     z = x @ w1 + b1
     hidden = np.maximum(z, 0)
@@ -49,7 +44,6 @@ def loss_and_gradients(x, y, parameters):
 
 
 def train(x, y, size, decreasing=False):
-    """Обучает сеть полным градиентным спуском до заданной нормы градиента."""
     rng = np.random.default_rng(SEED + size)
     parameters = (
         rng.normal(0, np.sqrt(2 / x.shape[1]), (x.shape[1], size)),
@@ -68,13 +62,11 @@ def train(x, y, size, decreasing=False):
 
 
 def scores(y, prediction):
-    """Вычисляет RMSE и R²."""
     mse = np.mean((y - prediction) ** 2)
     return np.sqrt(mse), 1 - np.sum((y - prediction) ** 2) / np.sum((y - y.mean()) ** 2)
 
 
 def permutation_importance(x, y, parameters, repeats=100):
-    """Оценивает увеличение тестовой MSE при перемешивании каждого признака."""
     rng = np.random.default_rng(SEED)
     baseline = np.mean((y - predict(x, parameters)) ** 2)
     values = []
