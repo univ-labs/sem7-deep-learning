@@ -13,7 +13,7 @@ def jacobi_eigen(A, epsilon=1e-10, max_iterations=1000):
         p, q = np.unravel_index(np.argmax(off_diag), off_diag.shape)
         apq = A[p, q]
 
-        if abs(apq) < epsilon and S < epsilon:
+        if p == q or (abs(apq) < epsilon and S < epsilon):
             break
 
         app = A[p, p]

@@ -5,7 +5,7 @@ from typing import Callable
 
 import numpy as np
 
-from plots import plot_experiments, plot_minimum
+from .plots import plot_experiments, plot_minimum
 
 X = np.array([0.03, 0.19, 0.34, 0.46, 0.78, 0.81, 1.08, 1.18, 1.39, 1.60, 1.65, 1.90])
 Y = np.array([0.67, 0.85, 1.05, 1.00, 1.40, 1.50, 1.30, 1.54, 1.55, 1.68, 1.73, 1.60])
